@@ -1,10 +1,10 @@
-function Inicio() {
+function Login() {
     return (
-      <section className="Inicio">
+      <section className="Login">
         <h1>Login</h1>
 
       </section>
     );
   }
   
-  export default Inicio;
+  export default Login;
