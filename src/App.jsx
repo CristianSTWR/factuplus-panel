@@ -72,9 +72,17 @@ function RutaPublica() {
 
     if (cargando) return <p>Verificando sesión...</p>;
 
-    return autenticado
-        ? <Navigate to="/dashboard" replace />
-        : <Login />;
+    if (autenticado) {
+        window.location.replace(
+            import.meta.env.DEV
+                ? "http://localhost:5174"
+                : "https://dashboard.factuplus.com.do"
+        );
+
+        return null;
+    }
+
+    return <Login />;
 }
 
 function App() {
