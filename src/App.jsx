@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom
 import { useEffect, useState } from "react";
 
 import Login from "./pages/login";
+import logo from "./assets/logohd.png";
 import Dashboard from "./pages/dashboard";
 import API from "./config/api";
 
