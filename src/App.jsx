@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import Login from "./pages/login";
 import Dashboard from "./pages/dashboard";
+import logo from "./assets/logo.png";
 import API from "./config/api";
 
 function RutaProtegida() {
@@ -41,7 +42,13 @@ function RutaProtegida() {
         verificarSesion();
     }, []);
 
-    if (cargando) return <p>Verificando sesión...</p>;
+    if (cargando) {
+        return (
+            <div className="pantalla-cargando">
+                <img src={logo} alt="FactuPlus" className="loader-logo" />
+            </div>
+        );
+    }
 
     return usuario
         ? <Outlet />
@@ -70,7 +77,13 @@ function RutaPublica() {
         verificarSesion();
     }, []);
 
-    if (cargando) return <p>Verificando sesión...</p>;
+    if (cargando) {
+        return (
+            <div className="pantalla-cargando">
+                <img src={logo} alt="FactuPlus" className="loader-logo" />
+            </div>
+        );
+    }
 
     if (autenticado) {
         window.location.replace(
